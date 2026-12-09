@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trump-landlord"
+version = "1.0.0rc1"
+description = "中国传统三人斗地主 Windows 局域网桌面游戏"
+readme = "README.md"
+license = "GPL-3.0-only"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "PySide6>=6.8,<7",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "websockets>=14,<17",
+    "pydantic>=2.10,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10",
+    "pytest-asyncio>=0.25,<2",
+    "httpx>=0.28,<1",
+    "ruff>=0.11,<1",
+]
+build = ["pyinstaller>=6.12,<7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --import-mode=importlib"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "unit: 纯 Python 规则单元测试",
+    "integration: 服务端、WebSocket 和 SQLite 集成测试",
+    "gui: PySide6 桌面交互测试",
+    "lan: 需要显式安排的局域网验收",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
